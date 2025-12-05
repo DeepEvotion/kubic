@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас - 3D Dice Roller</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        h1, h2 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(233, 69, 96, 0.5), 0 0 40px rgba(233, 69, 96, 0.3); }
+            50% { text-shadow: 0 0 30px rgba(233, 69, 96, 0.8), 0 0 60px rgba(233, 69, 96, 0.5); }
+        }
+        
+        .about-hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+        }
+        
+        .particles span {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.1;
+            animation: floatParticles 15s linear infinite;
+            bottom: -50px;
+        }
+        
+        .particles span:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particles span:nth-child(2) { left: 20%; animation-delay: 2s; }
+        .particles span:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .particles span:nth-child(4) { left: 40%; animation-delay: 6s; }
+        .particles span:nth-child(5) { left: 60%; animation-delay: 1s; }
+        .particles span:nth-child(6) { left: 70%; animation-delay: 3s; }
+        .particles span:nth-child(7) { left: 80%; animation-delay: 5s; }
+        .particles span:nth-child(8) { left: 90%; animation-delay: 7s; }
+        
+        @keyframes floatParticles {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.15;
+            }
+            90% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-800px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .about-hero h1 {
+            font-size: 4em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #e94560, #ff6b81, #4ecca3, #e94560);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: gradientShift 5s ease infinite, glow 3s ease-in-out infinite, fadeInUp 1s ease-out;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 3px;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .about-hero p {
+            font-size: 1.4em;
+            color: #4ecca3;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+        }
+        .carousel-container {
+            max-width: 700px;
+            margin: 30px auto;
+            position: relative;
+            padding: 20px 40px 15px;
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border-radius: 20px;
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(233, 69, 96, 0.2);
+            animation: fadeInUp 1s ease-out 0.6s both;
+            border: 2px solid rgba(233, 69, 96, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.1s;
+        }
+        
+        .carousel-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #e94560, #4ecca3, #e94560);
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .carousel-container:hover::before {
+            opacity: 0.3;
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .carousel-container h2 {
+            text-align: center;
+            color: #e94560;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(233, 69, 96, 0.4);
+            position: relative;
+        }
+        
+        .carousel-container h2::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e94560, transparent);
+            margin: 6px auto 0;
+            border-radius: 2px;
+        }
+        .carousel img {
+            max-width: 380px;
+            max-height: 350px;
+            display: block;
+            margin: 0 auto;
+            border-radius: 18px;
+            border: 4px solid #e94560;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4), 0 0 0 10px rgba(233, 69, 96, 0.1);
+            filter: brightness(0.95) saturate(1.1);
+            object-fit: cover;
+        }
+        
+        .carousel img:hover {
+            transform: scale(1.05) translateY(-5px) rotateZ(2deg);
+            box-shadow: 0 20px 50px rgba(233, 69, 96, 0.6), 0 0 0 15px rgba(233, 69, 96, 0.2);
+            filter: brightness(1.05) saturate(1.3);
+            border-color: #ff6b81;
+        }
+        
+        .image-wrapper {
+            position: relative;
+            padding: 10px;
+        }
+        
+        .image-wrapper::before {
+            content: '✨';
+            position: absolute;
+            top: 5px;
+            right: 25%;
+            font-size: 25px;
+            opacity: 0;
+            transition: all 0.3s;
+            animation: float 2s ease-in-out infinite;
+        }
+        
+        .image-wrapper::after {
+            content: '⭐';
+            position: absolute;
+            bottom: 5px;
+            left: 25%;
+            font-size: 25px;
+            opacity: 0;
+            transition: all 0.3s;
+            animation: float 2s ease-in-out infinite 1s;
+        }
+        
+        .image-wrapper:hover::before,
+        .image-wrapper:hover::after {
+            opacity: 1;
+        }
+        .carousel-text {
+            margin-top: 15px;
+            font-size: 0.95em;
+            color: #ffffff;
+            text-align: center;
+            padding: 12px 18px;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.15), rgba(233, 69, 96, 0.05));
+            border-radius: 10px;
+            border-left: 3px solid #e94560;
+            border-right: 3px solid #4ecca3;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            line-height: 1.5;
+        }
+        
+        .carousel-text:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.2), rgba(233, 69, 96, 0.1));
+        }
+        
+        .carousel-text strong {
+            display: block;
+            font-size: 1.2em;
+            color: #4ecca3;
+            margin-bottom: 6px;
+            text-shadow: 0 0 10px rgba(78, 204, 163, 0.3);
+        }
+        .slick-prev, .slick-next {
+            width: 50px;
+            height: 50px;
+            z-index: 1;
+            background-color: #e94560;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+            transition: all 0.3s ease;
+        }
+        .slick-prev:hover, .slick-next:hover {
+            background-color: #ff6b81;
+            transform: scale(1.1);
+        }
+        .slick-prev {
+            left: -60px;
+        }
+        .slick-next {
+            right: -60px;
+        }
+        .slick-prev:before, .slick-next:before {
+            font-family: 'FontAwesome';
+            font-size: 28px;
+            color: #ffffff;
+        }
+        .slick-prev:before {
+            content: '\f104';
+        }
+        .slick-next:before {
+            content: '\f105';
+        }
+        .slick-dots {
+            bottom: -50px;
+        }
+        .slick-dots li button:before {
+            font-size: 14px;
+            color: #e94560;
+        }
+        .slick-dots li.slick-active button:before {
+            color: #ff6b81;
+        }
+        .progress-bar {
+            height: 5px;
+            background-color: rgba(233, 69, 96, 0.2);
+            position: relative;
+            margin-top: 50px;
+            border-radius: 3px;
+        }
+        .progress-bar .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560 0%, #ff6b81 100%);
+            width: 0;
+            border-radius: 3px;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+        }
+        .back-button-top {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b81 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.5);
+            z-index: 1000;
+            border: 2px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .back-button-top:hover {
+            background: linear-gradient(135deg, #ff6b81 0%, #e94560 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 35px rgba(233, 69, 96, 0.7);
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin: 60px auto;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b81 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4), 0 0 0 0 rgba(233, 69, 96, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .back-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .back-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .back-button:hover {
+            background: linear-gradient(135deg, #ff6b81 0%, #e94560 100%);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(233, 69, 96, 0.6), 0 0 0 8px rgba(233, 69, 96, 0.2);
+        }
+        
+        .back-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        .button-container {
+            text-align: center;
+            margin-top: 60px;
+            animation: fadeInUp 1s ease-out 1.2s both;
+        }
+        
+        .about-section {
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+        
+        .about-section:nth-child(even) {
+            animation-delay: 1s;
+        }
+        
+        .about-section:nth-child(odd) {
+            animation-delay: 1.1s;
+        }
+        
+        .about-section h2 {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about-section h2::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #e94560, #4ecca3);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .about-section:hover h2::before {
+            transform: scaleX(1);
+        }
+        
+        /* Members Carousel Container */
+        .members-carousel-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .members-carousel {
+            position: relative;
+        }
+        
+        .member-slide {
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.05), rgba(78, 204, 163, 0.05));
+            border-radius: 20px;
+            border: 2px solid rgba(233, 69, 96, 0.2);
+        }
+        
+        .member-slide h3 {
+            color: #4ecca3;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(78, 204, 163, 0.4);
+        }
+        
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .members-carousel .slick-prev,
+        .members-carousel .slick-next {
+            width: 60px;
+            height: 60px;
+            z-index: 100;
+            background-color: #e94560;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .members-carousel .slick-prev:hover,
+        .members-carousel .slick-next:hover {
+            background-color: #ff6b81;
+            transform: scale(1.15);
+            box-shadow: 0 8px 30px rgba(233, 69, 96, 0.7);
+        }
+        
+        .members-carousel .slick-prev {
+            left: -70px;
+        }
+        
+        .members-carousel .slick-next {
+            right: -70px;
+        }
+        
+        .members-carousel .slick-dots {
+            bottom: -50px;
+        }
+        
+        .members-carousel .slick-dots li {
+            margin: 0 8px;
+        }
+        
+        .members-carousel .slick-dots li button:before {
+            font-size: 14px;
+            color: #4ecca3;
+            opacity: 0.5;
+        }
+        
+        .members-carousel .slick-dots li.slick-active button:before {
+            color: #e94560;
+            opacity: 1;
+            font-size: 16px;
+        }
+        
+        /* Certificates Gallery */
+        .certificates-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .certificate-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 3px solid rgba(233, 69, 96, 0.3);
+            background: linear-gradient(135deg, #16213e, #0f3460);
+        }
+        
+        .certificate-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.2), rgba(78, 204, 163, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1;
+        }
+        
+        .certificate-item:hover::before {
+            opacity: 1;
+        }
+        
+        .certificate-item:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(233, 69, 96, 0.5);
+            border-color: #e94560;
+        }
+        
+        .certificate-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+        
+        .certificate-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .certificate-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s;
+            z-index: 2;
+        }
+        
+        .certificate-item:hover .certificate-overlay {
+            transform: translateY(0);
+        }
+        
+        .certificate-overlay h3 {
+            color: #4ecca3;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .certificate-overlay p {
+            color: #ffffff;
+            font-size: 0.9em;
+        }
+        
+        .certificate-placeholder {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.05), rgba(78, 204, 163, 0.05));
+            border-radius: 20px;
+            border: 2px dashed rgba(233, 69, 96, 0.3);
+        }
+        
+        /* Certificate Modal */
+        .certificate-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s;
+        }
+        
+        .certificate-modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            animation: zoomIn 0.3s;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(233, 69, 96, 0.5);
+        }
+        
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .certificate-modal-close {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            color: #ffffff;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10001;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.8);
+        }
+        
+        .certificate-modal-close:hover {
+            color: #e94560;
+            transform: rotate(90deg) scale(1.2);
+        }
+        
+        .certificate-modal-caption {
+            text-align: center;
+            color: #ffffff;
+            padding: 20px;
+            font-size: 1.3em;
+            margin-top: 20px;
+        }
+        
+
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .achievement-card {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(78, 204, 163, 0.1));
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(233, 69, 96, 0.2);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+        
+        .achievement-card:hover::before {
+            left: 100%;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.3);
+            border-color: #e94560;
+        }
+        
+        .achievement-card.gold:hover {
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.4);
+            border-color: #ffd700;
+        }
+        
+        .achievement-card.silver:hover {
+            box-shadow: 0 20px 40px rgba(192, 192, 192, 0.4);
+            border-color: #c0c0c0;
+        }
+        
+        .achievement-card.bronze:hover {
+            box-shadow: 0 20px 40px rgba(205, 127, 50, 0.4);
+            border-color: #cd7f32;
+        }
+        
+        .achievement-icon {
+            font-size: 50px;
+            filter: drop-shadow(0 0 10px rgba(233, 69, 96, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .achievement-text strong {
+            display: block;
+            color: #4ecca3;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        
+        .achievement-text p {
+            color: #ffffff;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        .about-section h2 i {
+            margin-right: 10px;
+            color: #4ecca3;
+        }
+        
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .tech-badge {
+            background: linear-gradient(135deg, #16213e, #0f3460);
+            padding: 12px 25px;
+            border-radius: 50px;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1.1em;
+            border: 2px solid rgba(233, 69, 96, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tech-badge i {
+            font-size: 1.3em;
+            color: #4ecca3;
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(78, 204, 163, 0.1));
+            padding: 30px 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(233, 69, 96, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(78, 204, 163, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+        
+        .feature-card:hover::before {
+            left: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.3);
+            border-color: #4ecca3;
+        }
+        
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(78, 204, 163, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .feature-card h3 {
+            color: #4ecca3;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+            line-height: 1.6;
+        }
+        
+        .tech-badge:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: linear-gradient(135deg, #e94560, #ff6b81);
+            border-color: #4ecca3;
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.5);
+        }
+        
+        .tech-badge:hover i {
+            color: #ffffff;
+            transform: rotate(360deg);
+            transition: transform 0.6s;
+        }
+    </style>
+</head>
+<body class="scrollable">
+    <div class="container">
+        <div class="about-hero">
+            <a href="index.html" class="back-button-top">← Вернуться к игре</a>
+            <div class="particles">
+                <span style="--i:1;">🎲</span>
+                <span style="--i:2;">🎮</span>
+                <span style="--i:3;">⚡</span>
+                <span style="--i:4;">✨</span>
+                <span style="--i:5;">🎯</span>
+                <span style="--i:6;">🎲</span>
+                <span style="--i:7;">💫</span>
+                <span style="--i:8;">🎮</span>
+            </div>
+            <h1>🎲 3D Dice Roller</h1>
+            <p>Профессиональный генератор бросков кубиков с 3D анимацией и мультиплеером</p>
+        </div>
+
+        <main class="about-content">
+            <div class="carousel-container">
+                <h2>Наша команда разработчиков</h2>
+                <div class="carousel">
+                    <div>
+                        <div class="image-wrapper">
+                            <img src="images/alexey.jpg" alt="Алексей Бакланов" onerror="this.src='https://via.placeholder.com/400x400/e94560/ffffff?text=Алексей'">
+                        </div>
+                        <div class="carousel-text">
+                            <strong>Бакланов Алексей Дмитриевич</strong><br>
+                            Lead Developer & Backend 🚀<br>
+                            Создал архитектуру проекта, серверную часть и мультиплеер
+                        </div>
+                    </div>
+                    <div>
+                        <div class="image-wrapper">
+                            <img src="images/nikita.jpg" alt="Никита Скорых" onerror="this.src='https://via.placeholder.com/400x400/4ecca3/ffffff?text=Никита'">
+                        </div>
+                        <div class="carousel-text">
+                            <strong>Скорых Никита Андреевич</strong><br>
+                            Frontend Developer & UI/UX Designer 🎨<br>
+                            Разработал интерфейс и 3D визуализацию кубиков
+                        </div>
+                    </div>
+                    <div>
+                        <div class="image-wrapper">
+                            <img src="images/artem.jpg" alt="Артём Исаенко" onerror="this.src='https://via.placeholder.com/400x400/ff6b81/ffffff?text=Артём'">
+                        </div>
+                        <div class="carousel-text">
+                            <strong>Исаенко Артём</strong><br>
+                            Developer & Tester 🛠️<br>
+                            Тестирование, отладка и оптимизация приложения
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+            </div>
+
+            <section class="about-section achievements-section">
+                <h2><i class="fas fa-trophy"></i> Наши достижения</h2>
+                <p style="text-align: center; color: #4ecca3; margin-bottom: 40px; font-size: 1.1em;">
+                    Грамоты и сертификаты нашей команды
+                </p>
+                
+                <!-- Карусель участников -->
+                <div class="members-carousel-container">
+                    <div class="members-carousel" id="membersCarousel">
+                        <!-- Слайды участников будут добавлены динамически -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modal для просмотра грамот -->
+            <div id="certificateModal" class="certificate-modal">
+                <span class="certificate-modal-close">&times;</span>
+                <img class="certificate-modal-content" id="certificateModalImg">
+                <div class="certificate-modal-caption" id="certificateModalCaption"></div>
+            </div>
+
+            <section class="about-section tech-section">
+                <h2><i class="fas fa-code"></i> Технологии</h2>
+                <div class="tech-grid">
+                    <div class="tech-badge"><i class="fab fa-html5"></i> HTML5</div>
+                    <div class="tech-badge"><i class="fab fa-css3-alt"></i> CSS3</div>
+                    <div class="tech-badge"><i class="fab fa-js"></i> JavaScript</div>
+                    <div class="tech-badge"><i class="fas fa-cube"></i> Three.js</div>
+                    <div class="tech-badge"><i class="fab fa-python"></i> Python</div>
+                    <div class="tech-badge"><i class="fas fa-flask"></i> Flask</div>
+                    <div class="tech-badge"><i class="fas fa-bolt"></i> Socket.IO</div>
+                    <div class="tech-badge"><i class="fas fa-database"></i> SQLite</div>
+                </div>
+            </section>
+
+            <section class="about-section features-section">
+                <h2>✨ Возможности</h2>
+                <p style="text-align: center; color: #4ecca3; margin-bottom: 40px; font-size: 1.1em;">
+                    Всё, что нужно для идеальной игры в кости
+                </p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎲</div>
+                        <h3>Множество типов</h3>
+                        <p>d4, d6, d8, d10, d12, d20, d100 и кастомные кубики</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎮</div>
+                        <h3>Мультиплеер</h3>
+                        <p>Играйте с друзьями в реальном времени</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🖼️</div>
+                        <h3>Свои изображения</h3>
+                        <p>Загружайте картинки на грани кубиков</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚙️</div>
+                        <h3>Настройка вероятностей</h3>
+                        <p>Контролируйте шансы выпадения</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>История бросков</h3>
+                        <p>Отслеживайте все результаты</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>3D анимация</h3>
+                        <p>Реалистичная физика и графика</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Система комнат</h3>
+                        <p>Создавайте приватные игры</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💾</div>
+                        <h3>Сохранение настроек</h3>
+                        <p>Ваши конфигурации всегда с вами</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="button-container">
+                <a href="index.html" class="back-button">← Вернуться к игре</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            let progressBar = $('.progress-bar .progress');
+            let isPaused = false;
+
+            $('.carousel').slick({
+                dots: true,
+                infinite: true,
+                speed: 500,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 4000,
+                adaptiveHeight: true,
+                prevArrow: '<button type="button" class="slick-prev"></button>',
+                nextArrow: '<button type="button" class="slick-next"></button>',
+                pauseOnHover: true
+            });
+
+            $('.carousel').on('beforeChange', function(event, slick, currentSlide, nextSlide){
+                if (!isPaused) {
+                    progressBar.css('width', '0');
+                }
+            });
+
+            $('.carousel').on('afterChange', function(event, slick, currentSlide){
+                if (!isPaused) {
+                    progressBar.animate({ width: '100%' }, 4000, 'linear');
+                }
+            });
+
+            // Start initial progress bar animation
+            progressBar.animate({ width: '100%' }, 4000, 'linear');
+
+            $('.carousel').on('mouseenter', function() {
+                isPaused = true;
+                $('.carousel').slick('slickPause');
+                progressBar.stop();
+            });
+
+            $('.carousel').on('mouseleave', function() {
+                isPaused = false;
+                $('.carousel').slick('slickPlay');
+                let currentWidth = progressBar.width();
+                let containerWidth = $('.progress-bar').width();
+                let remainingPercent = (containerWidth - currentWidth) / containerWidth;
+                let remainingTime = 4000 * remainingPercent;
+                progressBar.animate({ width: '100%' }, remainingTime, 'linear');
+            });
+        });
+        
+        // 3D Tilt Effect for Carousel
+        const carouselContainer = document.querySelector('.carousel-container');
+        
+        carouselContainer.addEventListener('mousemove', (e) => {
+            const rect = carouselContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+            
+            carouselContainer.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+        
+        carouselContainer.addEventListener('mouseleave', () => {
+            carouselContainer.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+        });
+        
+        // Parallax Effect for Hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.about-hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+        
+        // Achievement Cards Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.achievement-card, .tech-badge').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
+
+    <script>
+        // Настройка PDF.js
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        // Certificates Gallery Script
+        async function loadCertificates() {
+            const carousel = document.getElementById('membersCarousel');
+            
+            console.log('🔄 Загрузка грамот...');
+            
+            try {
+                // Получаем список файлов с сервера
+                const response = await fetch('/api/achievements/list');
+                const data = await response.json();
+                
+                console.log('📦 Получены данные:', data);
+                
+                if (!data.success || !data.members) {
+                    console.log('⚠️ Данных не найдено');
+                    return;
+                }
+                
+                let hasAnyAchievements = false;
+                
+                // Создаём слайды для каждого участника
+                for (const member of data.members) {
+                    if (member.files.length === 0) {
+                        console.log(`⚠️ У ${member.name} нет грамот`);
+                        continue;
+                    }
+                    
+                    hasAnyAchievements = true;
+                    console.log(`✅ ${member.name}: ${member.files.length} грамот`);
+                    
+                    await createMemberSlide(carousel, member);
+                }
+                
+                if (!hasAnyAchievements) {
+                    carousel.innerHTML = `
+                        <div class="certificate-placeholder" style="text-align: center; padding: 80px 20px;">
+                            <i class="fas fa-award" style="font-size: 100px; color: rgba(233, 69, 96, 0.3); margin-bottom: 30px;"></i>
+                            <p style="color: #888; font-size: 1.3em; margin-bottom: 20px;">Загрузите грамоты в папки:</p>
+                            <code style="background: rgba(233, 69, 96, 0.1); padding: 15px 30px; border-radius: 12px; color: #4ecca3; display: inline-block; font-size: 1.1em; line-height: 2;">
+                                client/images/achievements/alexey/<br>
+                                client/images/achievements/nikita/<br>
+                                client/images/achievements/artem/
+                            </code>
+                        </div>
+                    `;
+                } else {
+                    // Инициализируем карусель участников
+                    $('#membersCarousel').slick({
+                        dots: true,
+                        infinite: true,
+                        speed: 600,
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        autoplay: false,
+                        arrows: true,
+                        adaptiveHeight: true,
+                        fade: true,
+                        cssEase: 'cubic-bezier(0.7, 0, 0.3, 1)'
+                    });
+                    console.log('✅ Карусель участников создана!');
+                }
+                
+            } catch (error) {
+                console.error('❌ Ошибка загрузки грамот:', error);
+            }
+        }
+        
+        async function createMemberSlide(carousel, member) {
+            const slide = document.createElement('div');
+            slide.className = 'member-slide';
+            slide.innerHTML = `
+                <h3>🏆 ${member.name}</h3>
+                <div class="certificates-grid" id="grid-${member.id}"></div>
+            `;
+            carousel.appendChild(slide);
+            
+            const grid = slide.querySelector('.certificates-grid');
+
+            for (let index = 0; index < member.files.length; index++) {
+                const fileData = member.files[index];
+                const file = fileData.filename;
+                const fileType = fileData.type;
+                const fileUrl = encodeURI(fileData.url);
+                
+                console.log(`📄 ${member.name} - файл ${index + 1}/${member.files.length}: ${file}`);
+                
+                if (fileType === 'pdf') {
+                    // Обработка PDF файлов
+                    try {
+                        const pdfResponse = await fetch(fileUrl);
+                        if (!pdfResponse.ok) {
+                            console.log(`⚠️ PDF ${file} не найден (404)`);
+                            continue;
+                        }
+                        
+                        const pdfData = await pdfResponse.arrayBuffer();
+                        const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
+                        const page = await pdf.getPage(1);
+                        
+                        const scale = 1.5;
+                        const viewport = page.getViewport({ scale: scale });
+                        
+                        const canvas = document.createElement('canvas');
+                        const context = canvas.getContext('2d');
+                        canvas.height = viewport.height;
+                        canvas.width = viewport.width;
+                        
+                        await page.render({
+                            canvasContext: context,
+                            viewport: viewport
+                        }).promise;
+                        
+                        const imgDataUrl = canvas.toDataURL('image/png');
+                        
+                        const item = document.createElement('div');
+                        item.className = 'certificate-item';
+                        item.dataset.isPdf = 'true';
+                        item.dataset.pdfUrl = fileUrl;
+                        item.innerHTML = `
+                            <img src="${imgDataUrl}" alt="${file}">
+                            <div class="certificate-overlay">
+                                <h3>📄 ${file}</h3>
+                                <p>Нажмите для просмотра</p>
+                            </div>
+                        `;
+                        item.onclick = () => openCertificateModal(imgDataUrl, member.name);
+                        grid.appendChild(item);
+                        console.log(`✅ PDF загружен: ${file}`);
+                    } catch (error) {
+                        // PDF не найден или ошибка загрузки
+                        console.error(`❌ Ошибка загрузки PDF ${file}:`, error);
+                    }
+                } else {
+                    // Обработка изображений (JPG, PNG, WEBP)
+                    await new Promise((resolve) => {
+                        const img = new Image();
+                        img.onload = function() {
+                            const item = document.createElement('div');
+                            item.className = 'certificate-item';
+                            item.innerHTML = `
+                                <img src="${fileUrl}" alt="${file}">
+                                <div class="certificate-overlay">
+                                    <h3>🏆 ${file}</h3>
+                                    <p>Нажмите для просмотра</p>
+                                </div>
+                            `;
+                            item.onclick = () => openCertificateModal(fileUrl, member.name);
+                            grid.appendChild(item);
+                            console.log(`✅ Изображение загружено: ${file}`);
+                            resolve();
+                        };
+                        img.onerror = function() {
+                            // Файл не найден, пропускаем
+                            console.error(`❌ Изображение ${file} не загружено`);
+                            resolve();
+                        };
+                        img.src = fileUrl;
+                    });
+                }
+            }
+
+            console.log(`✅ Слайд для ${member.name} создан с ${member.files.length} грамотами!`);
+        }
+
+        const modal = document.getElementById('certificateModal');
+        const modalImg = document.getElementById('certificateModalImg');
+        const modalCaption = document.getElementById('certificateModalCaption');
+
+        function openCertificateModal(imageUrl, memberName) {
+            modalImg.src = imageUrl;
+            modalCaption.textContent = memberName;
+            modal.style.display = 'flex';
+            modal.style.alignItems = 'center';
+            modal.style.justifyContent = 'center';
+            document.body.style.overflow = 'hidden';
+        }
+
+        document.querySelector('.certificate-modal-close').onclick = function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        };
+
+        modal.onclick = function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        };
+
+        // Клавиатурная навигация
+        document.addEventListener('keydown', function(e) {
+            if (modal.style.display === 'flex' && e.key === 'Escape') {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Загружаем грамоты при загрузке страницы
+        loadCertificates();
+    </script>
